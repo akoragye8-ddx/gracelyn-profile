@@ -281,7 +281,7 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
           <p>I am open to flight operations and dispatch roles, and to Reconciliation or Accounts Payable Assistant roles.</p>
         </div>
         <div class="sky-card" aria-label="Student pilot training at KAC Flying School, Nairobi">
-          <div class="carousel" aria-label="Student pilot photos and videos">
+          <div class="carousel" data-autoplay="6000" aria-label="Student pilot photos and videos">
             <img class="slide" src="assets/airport.jpg" alt="Gracelyn Wainaina at the airport during flight operations training">
             <img class="slide" src="assets/at2.jpg" alt="Gracelyn Wainaina in Nairobi" hidden>
             <video class="slide" src="assets/st1.mp4" poster="assets/at2.jpg" controls muted playsinline preload="metadata" aria-label="Student pilot video 1" hidden></video>
@@ -566,6 +566,26 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
     var dots = Array.prototype.slice.call(carousel.querySelectorAll('.dot'));
     var arrows = Array.prototype.slice.call(carousel.querySelectorAll('.arrow'));
     var index = 0;
+    var autoplay = carousel.getAttribute('data-autoplay');
+    var timer = null;
+    var paused = false;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function stopAuto(){
+      if (timer){ clearTimeout(timer); timer = null; }
+      slides.forEach(function(s){ if (s.tagName === 'VIDEO') s.onended = null; });
+    }
+    function schedule(){
+      stopAuto();
+      if (!autoplay || reduced || paused || slides.length < 2) return;
+      var active = slides[index];
+      // Let a video finish instead of cutting it off mid-way.
+      if (active.tagName === 'VIDEO'){
+        active.onended = function(){ showPhoto(index + 1); };
+        return;
+      }
+      timer = setTimeout(function(){ showPhoto(index + 1); }, parseInt(autoplay, 10) || 6000);
+    }
     function showPhoto(i){
       index = (i + slides.length) % slides.length;
       slides.forEach(function(slide, n){
@@ -580,6 +600,7 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
         }
       });
       dots.forEach(function(dot, n){ dot.setAttribute('aria-current', n === index ? 'true' : 'false'); });
+      schedule();
     }
     if (slides.length < 2){
       arrows.forEach(function(b){ b.hidden = true; });
@@ -588,6 +609,16 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
       carousel.querySelector('.prev').addEventListener('click', function(){ showPhoto(index - 1); });
       carousel.querySelector('.next').addEventListener('click', function(){ showPhoto(index + 1); });
       dots.forEach(function(dot, n){ dot.addEventListener('click', function(){ showPhoto(n); }); });
+    }
+    if (autoplay && slides.length > 1 && !reduced){
+      carousel.addEventListener('mouseenter', function(){ paused = true; stopAuto(); });
+      carousel.addEventListener('mouseleave', function(){ paused = false; schedule(); });
+      carousel.addEventListener('focusin', function(){ paused = true; stopAuto(); });
+      carousel.addEventListener('focusout', function(){ paused = false; schedule(); });
+      document.addEventListener('visibilitychange', function(){
+        paused = document.hidden;
+        paused ? stopAuto() : schedule();
+      });
     }
     if (slides.length) showPhoto(0);
   });
