@@ -34,6 +34,17 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--sage-deep);outline-offset:3px;border-radius:14px}
 .ic{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.bg-motion{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-motion svg{position:absolute;width:clamp(2.5rem,5vw,4.5rem);height:auto;opacity:.09;color:var(--green-ink);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:driftA 34s ease-in-out infinite alternate}
+.bg-motion .bill{color:var(--coral);opacity:.08;animation-name:driftB}
+.bg-motion .a{top:8%;left:5%;animation-delay:-6s}
+.bg-motion .b{top:62%;left:8%;animation-duration:42s;animation-delay:-14s}
+.bg-motion .c{top:18%;right:7%;animation-duration:38s;animation-delay:-9s}
+.bg-motion .d{top:70%;right:11%;animation-duration:46s;animation-delay:-22s}
+@keyframes driftA{from{transform:translate3d(-2vw,3vh,0) rotate(-10deg)}to{transform:translate3d(5vw,-6vh,0) rotate(14deg)}}
+@keyframes driftB{from{transform:translate3d(3vw,-4vh,0) rotate(8deg)}to{transform:translate3d(-6vw,7vh,0) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){.bg-motion svg{animation:none}}
+main,footer{position:relative;z-index:1}
 
 /* Header */
 .site{position:sticky;top:0;z-index:20;background:rgba(248,235,220,.93);backdrop-filter:blur(8px);box-shadow:0 8px 16px -14px rgba(150,105,65,.6)}
@@ -89,7 +100,9 @@ h2{font-weight:900;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;letter-s
 .about p+p{margin-top:1.1rem}
 .sky-card{position:relative;border-radius:34px;overflow:hidden;min-height:19rem;display:flex;box-shadow:var(--clay)}
 .sky-card svg{position:absolute;inset:0;width:100%;height:100%}
-.sky-card .cap{position:relative;align-self:flex-end;width:100%;padding:3rem 1.5rem 1.3rem;background:linear-gradient(180deg,transparent,rgba(46,64,60,.78));color:#fff}
+.sky-card .cap{position:relative;z-index:1;align-self:flex-end;width:100%;padding:3rem 1.5rem 1.3rem;background:linear-gradient(180deg,transparent,rgba(46,64,60,.78));color:#fff}
+.sky-card .carousel{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;justify-self:auto}
+.sky-card .carousel .dots{bottom:6.2rem}
 .sky-card small{display:block;font-weight:700;opacity:.95}
 .sky-card b{display:block;font-weight:900;font-size:1.5rem;line-height:1.15}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:2.2rem}
@@ -189,9 +202,17 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6.5c-1.2-1.6-3-2.4-5.2-2.4-3 0-5 1.6-5 4 0 5.8 10 2.2 10 8 0 2.4-2 4-5 4-2.2 0-4-.8-5.2-2.4"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 3.5A11.8 11.8 0 0012 .2C5.6.2.5 5.4.5 11.8c0 2 .5 4 1.5 5.7L.5 23.5l6.1-1.6a11.6 11.6 0 005.4 1.4h.1c6.4 0 11.6-5.2 11.6-11.6 0-2.6-.9-5.1-2.2-7.1zM12 21.1h-.1a9.6 9.6 0 01-4.9-1.4l-.4-.2-3.6.9 1-3.5-.3-.4a9.5 9.5 0 01-1.5-5.2c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.5 9.5 0 011.8 6.8c0 5.3-4.3 9.6-9.4 9.6zm5.3-7.1c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1a8 8 0 01-2.4-1.5 9 9 0 01-1.6-2c-.2-.3 0-.5.1-.6l.5-.6v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></symbol>
   </defs>
 </svg>
+
+<div class="bg-motion" aria-hidden="true">
+  <svg class="a"><use href="#i-plane"/></svg>
+  <svg class="b bill"><use href="#i-dollar"/></svg>
+  <svg class="c bill"><use href="#i-dollar"/></svg>
+  <svg class="d"><use href="#i-plane"/></svg>
+</div>
 
 <header class="site">
   <div class="wrap">
@@ -246,21 +267,13 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
           <p>Since 2023 I have been training as a Flight Operations Officer, with practical exposure in Addis Ababa, at Jomo Kenyatta International Airport in Nairobi, and with Etihad Airways in Abu Dhabi. I am also training as a pilot at KAC Flying School.</p>
           <p>I am open to flight operations and dispatch roles, and to Reconciliation or Accounts Payable Assistant roles.</p>
         </div>
-        <div class="sky-card" role="img" aria-label="Illustration of a paper plane in the sky: student pilot training at KAC Flying School, Nairobi">
-          <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC3DB"/><stop offset=".6" stop-color="#F4DCC6"/><stop offset="1" stop-color="#F8C9B0"/></linearGradient>
-            </defs>
-            <rect width="400" height="420" fill="url(#gSky)"/>
-            <circle cx="310" cy="95" r="40" fill="#FFE9A8"/>
-            <g fill="#FFF8F0" opacity=".95"><ellipse cx="90" cy="120" rx="64" ry="20"/><ellipse cx="128" cy="106" rx="38" ry="22"/><ellipse cx="58" cy="112" rx="28" ry="16"/></g>
-            <g fill="#FFF8F0" opacity=".9"><ellipse cx="300" cy="250" rx="70" ry="20"/><ellipse cx="336" cy="236" rx="36" ry="20"/></g>
-            <g fill="#FFF8F0" opacity=".8"><ellipse cx="80" cy="310" rx="80" ry="22"/><ellipse cx="124" cy="296" rx="40" ry="22"/></g>
-            <path d="M40 270 C 110 250, 130 200, 190 190" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".9"/>
-            <polygon points="290,150 170,200 232,206" fill="#FFFFFF"/>
-            <polygon points="290,150 232,206 262,246" fill="#F1D9C8"/>
-            <polygon points="232,206 262,246 234,232" fill="#E2BFA6"/>
-          </svg>
+        <div class="sky-card" aria-label="Student pilot training at KAC Flying School, Nairobi">
+          <div class="carousel" aria-label="Student pilot photos">
+            <img class="slide" src="assets/airport.jpg" alt="Gracelyn Wainaina at the airport during flight operations training">
+            <button class="arrow prev" type="button" aria-label="Previous photo">‹</button>
+            <button class="arrow next" type="button" aria-label="Next photo">›</button>
+            <div class="dots"><button class="dot" type="button" aria-current="true" aria-label="Photo 1"></button></div>
+          </div>
           <div class="cap"><small>Currently training</small><b>Student pilot</b><small>KAC Flying School, Nairobi</small></div>
         </div>
       </div>
@@ -469,12 +482,11 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
     Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  // Hero carousel. Add more .slide images and matching .dot buttons to extend it.
-  var carousel = document.querySelector('.carousel');
-  if (carousel){
+  // Every .carousel works the same way; add .slide and .dot pairs to extend one.
+  document.querySelectorAll('.carousel').forEach(function(carousel){
     var slides = Array.prototype.slice.call(carousel.querySelectorAll('.slide'));
     var dots = Array.prototype.slice.call(carousel.querySelectorAll('.dot'));
-    var arrows = carousel.querySelectorAll('.arrow');
+    var arrows = Array.prototype.slice.call(carousel.querySelectorAll('.arrow'));
     var index = 0;
     function showPhoto(i){
       index = (i + slides.length) % slides.length;
@@ -490,7 +502,7 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
       dots.forEach(function(dot, n){ dot.addEventListener('click', function(){ showPhoto(n); }); });
     }
     if (slides.length) showPhoto(0);
-  }
+  });
 })();
 </script>
 </body>
