@@ -18,7 +18,7 @@
   --sage:#B9D1C2;
   --sage-deep:#3F7F70;
   --peach:#F8CBB5;
-  --coral:#CF5234;
+  --coral:#B84328;
   --butter:#FBE3B0;
   --mint:#DCE7D0;
   --sky:#CFDCE5;
@@ -35,8 +35,8 @@ a{color:inherit}
 .ic{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
 .bg-motion{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bg-motion svg{position:absolute;width:clamp(2.5rem,5vw,4.5rem);height:auto;opacity:.09;color:var(--green-ink);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:driftA 34s ease-in-out infinite alternate}
-.bg-motion .bill{color:var(--coral);opacity:.08;animation-name:driftB}
+.bg-motion svg{position:absolute;width:clamp(2.5rem,5vw,4.5rem);height:auto;opacity:.06;color:var(--green-ink);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:driftA 34s ease-in-out infinite alternate}
+.bg-motion .bill{color:var(--coral);opacity:.06;animation-name:driftB}
 .bg-motion .a{top:8%;left:5%;animation-delay:-6s}
 .bg-motion .b{top:62%;left:8%;animation-duration:42s;animation-delay:-14s}
 .bg-motion .c{top:18%;right:7%;animation-duration:38s;animation-delay:-9s}
@@ -57,9 +57,9 @@ main,footer{position:relative;z-index:1}
 .site nav a[aria-current="true"]{background:var(--card);color:var(--ink);box-shadow:var(--clay-sm)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1rem;text-decoration:none;color:#fff;padding:.85rem 1.6rem;border-radius:999px;background:linear-gradient(180deg,#E26C4E,#CF5234);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(120,30,10,.25),0 8px 14px -6px rgba(180,70,40,.6);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1rem;text-decoration:none;color:#fff;padding:.85rem 1.6rem;border-radius:999px;background:linear-gradient(180deg,#C4482B,#A93A21);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(120,30,10,.25),0 8px 14px -6px rgba(180,70,40,.6);white-space:nowrap}
 .btn:hover{filter:brightness(1.05)}
-.btn.teal{background:linear-gradient(180deg,#5A9C8B,#3F7F70);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(20,60,50,.25),0 8px 14px -6px rgba(30,90,75,.6)}
+.btn.teal{background:linear-gradient(180deg,#3F7F70,#2C5A4B);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(20,60,50,.25),0 8px 14px -6px rgba(30,90,75,.6)}
 .btn.soft{color:var(--ink);background:var(--card);box-shadow:var(--clay-sm)}
 .btn.soft:hover{background:#fff}
 
@@ -172,10 +172,11 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
 
 @media (max-width:900px){
   .site .wrap{height:auto;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.5rem;gap:.4rem}
-  .site nav{order:3;flex-basis:100%;overflow-x:auto}
-  .site nav a{white-space:nowrap}
+  .site nav{order:3;flex:0 0 100%;min-width:100%}
+  .site nav ul{flex-wrap:wrap;justify-content:center;gap:.15rem}
+  .site nav a{white-space:nowrap;padding:.35rem .6rem;font-size:.85rem}
   .site .btn{display:none}
-  html{scroll-padding-top:7.5rem}
+  html{scroll-padding-top:10rem}
   .hero-card{grid-template-columns:1fr;padding:2rem 1.5rem 2.4rem;border-radius:34px}
   .hero-art,.carousel{max-width:15rem;justify-self:center}
   .about,.skills-grid,.edu{grid-template-columns:1fr}
@@ -268,11 +269,21 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
           <p>I am open to flight operations and dispatch roles, and to Reconciliation or Accounts Payable Assistant roles.</p>
         </div>
         <div class="sky-card" aria-label="Student pilot training at KAC Flying School, Nairobi">
-          <div class="carousel" aria-label="Student pilot photos">
+          <div class="carousel" aria-label="Student pilot photos and videos">
             <img class="slide" src="assets/airport.jpg" alt="Gracelyn Wainaina at the airport during flight operations training">
-            <button class="arrow prev" type="button" aria-label="Previous photo">‹</button>
-            <button class="arrow next" type="button" aria-label="Next photo">›</button>
-            <div class="dots"><button class="dot" type="button" aria-current="true" aria-label="Photo 1"></button></div>
+            <img class="slide" src="assets/at2.jpg" alt="Gracelyn Wainaina in Nairobi" hidden>
+            <video class="slide" src="assets/st1.mp4" poster="assets/at2.jpg" controls muted playsinline preload="metadata" aria-label="Student pilot video 1" hidden></video>
+            <video class="slide" src="assets/st3.mp4" poster="assets/at2.jpg" controls muted playsinline preload="metadata" aria-label="Student pilot video 2" hidden></video>
+            <video class="slide" src="assets/student.mp4" poster="assets/at2.jpg" controls muted playsinline preload="metadata" aria-label="Student pilot video 3" hidden></video>
+            <button class="arrow prev" type="button" aria-label="Previous slide">‹</button>
+            <button class="arrow next" type="button" aria-label="Next slide">›</button>
+            <div class="dots">
+              <button class="dot" type="button" aria-current="true" aria-label="Slide 1"></button>
+              <button class="dot" type="button" aria-current="false" aria-label="Slide 2"></button>
+              <button class="dot" type="button" aria-current="false" aria-label="Slide 3"></button>
+              <button class="dot" type="button" aria-current="false" aria-label="Slide 4"></button>
+              <button class="dot" type="button" aria-current="false" aria-label="Slide 5"></button>
+            </div>
           </div>
           <div class="cap"><small>Currently training</small><b>Student pilot</b><small>KAC Flying School, Nairobi</small></div>
         </div>
@@ -490,7 +501,17 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
     var index = 0;
     function showPhoto(i){
       index = (i + slides.length) % slides.length;
-      slides.forEach(function(slide, n){ slide.hidden = n !== index; });
+      slides.forEach(function(slide, n){
+        slide.hidden = n !== index;
+        if (slide.tagName === 'VIDEO'){
+          if (n === index){
+            var playing = slide.play();
+            if (playing && playing.catch) playing.catch(function(){});
+          } else {
+            slide.pause();
+          }
+        }
+      });
       dots.forEach(function(dot, n){ dot.setAttribute('aria-current', n === index ? 'true' : 'false'); });
     }
     if (slides.length < 2){
