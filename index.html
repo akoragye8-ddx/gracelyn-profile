@@ -156,6 +156,17 @@ h2{font-weight:900;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;letter-s
 .lang{margin-top:1.4rem;font-weight:600;color:var(--ink-soft)}
 .lang b{color:var(--ink);font-weight:800}
 
+/* Training catalogue */
+.catalogue-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.catalogue-tabs button{min-height:2.6rem;padding:.5rem 1.1rem;border:0;border-radius:999px;background:var(--card);color:var(--green-ink);font:800 .92rem var(--font);cursor:pointer;box-shadow:var(--clay-sm)}
+.catalogue-tabs button[aria-pressed="true"]{background:var(--sage-deep);color:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.1rem}
+.gallery-card{display:block;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:var(--clay);text-decoration:none}
+.gallery-card[hidden]{display:none}
+.gallery-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .4s var(--mx-ease)}
+.gallery-card:hover img{transform:scale(1.03)}
+.gallery-card span{display:block;padding:.8rem 1rem;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+
 /* Contact */
 .contacts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.25rem;margin-bottom:1.5rem}
 .contacts a{display:flex;align-items:center;gap:1rem;text-decoration:none;border-radius:30px;padding:1.1rem 1.3rem;box-shadow:var(--clay);height:100%}
@@ -224,6 +235,7 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="#catalogue">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -439,6 +451,48 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
     </div>
   </section>
 
+  <section id="catalogue">
+    <div class="wrap">
+      <h2>Training catalogue</h2>
+      <p class="intro">Ground school, flight tests and the hours in between — a few moments from the journey.</p>
+      <div class="catalogue-tabs" role="group" aria-label="Filter training photos">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="ground" aria-pressed="false">Ground school</button>
+        <button type="button" data-filter="flight" aria-pressed="false">Pilot flight tests</button>
+      </div>
+      <div class="gallery-grid">
+        <a class="gallery-card" data-category="ground" href="assets/ground-classroom.jpg" target="_blank" rel="noopener">
+          <img src="assets/ground-classroom.jpg" alt="Studying ground school notes in class" loading="lazy">
+          <span>Ground school · study notes and revision</span>
+        </a>
+        <a class="gallery-card" data-category="ground" href="assets/ground-control-tower.jpg" target="_blank" rel="noopener">
+          <img src="assets/ground-control-tower.jpg" alt="Inside an air traffic control tower during training" loading="lazy">
+          <span>Ground school · air traffic control tower</span>
+        </a>
+        <a class="gallery-card" data-category="ground" href="assets/ground-classmates.jpg" target="_blank" rel="noopener">
+          <img src="assets/ground-classmates.jpg" alt="Flight operations trainees on the apron" loading="lazy">
+          <span>Ground school · training with classmates</span>
+        </a>
+        <a class="gallery-card" data-category="flight" href="assets/flight-apron.jpg" target="_blank" rel="noopener">
+          <img src="assets/flight-apron.jpg" alt="On the apron beside a Q400 aircraft" loading="lazy">
+          <span>Pilot flight tests · apron training</span>
+        </a>
+        <a class="gallery-card" data-category="flight" href="assets/flight-boarding.jpg" target="_blank" rel="noopener">
+          <img src="assets/flight-boarding.jpg" alt="Boarding a training aircraft" loading="lazy">
+          <span>Pilot flight tests · boarding for a flight</span>
+        </a>
+        <a class="gallery-card" data-category="flight" href="assets/flight-runway.jpg" target="_blank" rel="noopener">
+          <img src="assets/flight-runway.jpg" alt="On the runway with the control tower behind" loading="lazy">
+          <span>Pilot flight tests · runway and tower exposure</span>
+        </a>
+        <a class="gallery-card" data-category="flight" href="assets/flight-wings.jpg" target="_blank" rel="noopener">
+          <img src="assets/flight-wings.jpg" alt="Pilot wings badge on uniform" loading="lazy">
+          <span>Pilot flight tests · wings milestone</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <h2>Let's talk</h2>
@@ -492,6 +546,19 @@ footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);p
     }, {rootMargin:'-35% 0px -55% 0px'});
     Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
   }
+
+  // Training catalogue category filter.
+  var filterButtons = document.querySelectorAll('.catalogue-tabs button');
+  var galleryCards = document.querySelectorAll('.gallery-card');
+  filterButtons.forEach(function(button){
+    button.addEventListener('click', function(){
+      var filter = button.getAttribute('data-filter');
+      filterButtons.forEach(function(b){ b.setAttribute('aria-pressed', b === button ? 'true' : 'false'); });
+      galleryCards.forEach(function(card){
+        card.hidden = filter !== 'all' && card.getAttribute('data-category') !== filter;
+      });
+    });
+  });
 
   // Every .carousel works the same way; add .slide and .dot pairs to extend one.
   document.querySelectorAll('.carousel').forEach(function(carousel){
