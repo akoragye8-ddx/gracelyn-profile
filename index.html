@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracelyn Nyaruiru Wainaina – Flight Operations Officer, Student Pilot and Finance Professional</title>
+<meta name="description" content="Flight Operations Officer trainee and student pilot in Nairobi, with a decade of finance experience in bank reconciliation, payables and cash flow control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F8EBDC;
+  --card:#FCF5EA;
+  --ink:#4A3023;
+  --ink-soft:#6E5748;
+  --green-ink:#2C5A4B;
+  --sage:#B9D1C2;
+  --sage-deep:#3F7F70;
+  --peach:#F8CBB5;
+  --coral:#CF5234;
+  --butter:#FBE3B0;
+  --mint:#DCE7D0;
+  --sky:#CFDCE5;
+  --font:"Nunito","Trebuchet MS",system-ui,sans-serif;
+  --clay:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -5px 10px rgba(150,105,65,.07),0 14px 24px -10px rgba(150,105,65,.30),0 2px 4px rgba(150,105,65,.10);
+  --clay-sm:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(150,105,65,.08),0 6px 12px -5px rgba(150,105,65,.30);
+  --badge:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.12),0 6px 10px -4px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-deep);outline-offset:3px;border-radius:14px}
+.ic{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+/* Header */
+.site{position:sticky;top:0;z-index:20;background:rgba(248,235,220,.93);backdrop-filter:blur(8px);box-shadow:0 8px 16px -14px rgba(150,105,65,.6)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.4rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:900;font-size:1.1rem;text-decoration:none;white-space:nowrap}
+.mono{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.95rem;color:var(--coral);background:radial-gradient(circle at 35% 30%,#FFF8EE,#F3DFC6);box-shadow:var(--clay-sm)}
+.site nav ul{list-style:none;display:flex;gap:.2rem}
+.site nav a{display:block;padding:.5rem 1rem;border-radius:999px;font-weight:700;color:var(--green-ink);text-decoration:none}
+.site nav a:hover{background:rgba(255,255,255,.55)}
+.site nav a[aria-current="true"]{background:var(--card);color:var(--ink);box-shadow:var(--clay-sm)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1rem;text-decoration:none;color:#fff;padding:.85rem 1.6rem;border-radius:999px;background:linear-gradient(180deg,#E26C4E,#CF5234);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(120,30,10,.25),0 8px 14px -6px rgba(180,70,40,.6);white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}
+.btn.teal{background:linear-gradient(180deg,#5A9C8B,#3F7F70);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(20,60,50,.25),0 8px 14px -6px rgba(30,90,75,.6)}
+.btn.soft{color:var(--ink);background:var(--card);box-shadow:var(--clay-sm)}
+.btn.soft:hover{background:#fff}
+
+/* Hero */
+.hero{padding:2.5rem 0 1rem}
+.hero-card{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:1.5rem;padding:3rem 3rem 2.6rem;border-radius:44px;background:linear-gradient(180deg,#FACFBA,#F5BDA4);box-shadow:var(--clay);overflow:hidden}
+.hero-card::after{content:"";position:absolute;left:1.5rem;right:1.5rem;bottom:.8rem;height:1rem;border-radius:999px;background:rgba(255,255,255,.28);box-shadow:inset 0 2px 4px rgba(150,80,50,.12);pointer-events:none}
+.hello{font-weight:800;font-size:1.15rem;color:#8A4A33;margin-bottom:.3rem}
+h1{font-weight:900;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.02;letter-spacing:-.03em;margin-bottom:1rem}
+.role{font-weight:800;font-size:1.3rem;line-height:1.3;margin-bottom:.8rem}
+.lede{color:#6A3F2E;font-weight:600;font-size:1.1rem;max-width:32rem;margin-bottom:1.6rem}
+.actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-art{width:100%;max-width:22rem;justify-self:end;height:auto}
+
+/* Sections */
+section{padding:4rem 0 .5rem}
+h2{font-weight:900;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:.8rem}
+.intro{max-width:38rem;color:var(--ink-soft);font-weight:600;margin-bottom:2rem}
+.card{background:var(--card);border-radius:32px;padding:1.6rem 1.8rem;box-shadow:var(--clay)}
+.badge{display:grid;place-items:center;color:#fff;box-shadow:var(--badge)}
+.b-sage{background:linear-gradient(180deg,#5FA896,#438B7A)}
+.b-coral{background:linear-gradient(180deg,#F18367,#DC6044)}
+.b-butter{background:linear-gradient(180deg,#F4BE4E,#E3A32A)}
+.b-sky{background:linear-gradient(180deg,#7F9FC3,#5F82AB)}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+.about p{color:var(--ink-soft);font-weight:600}
+.about p+p{margin-top:1.1rem}
+.sky-card{position:relative;border-radius:34px;overflow:hidden;min-height:19rem;display:flex;box-shadow:var(--clay)}
+.sky-card svg{position:absolute;inset:0;width:100%;height:100%}
+.sky-card .cap{position:relative;align-self:flex-end;width:100%;padding:3rem 1.5rem 1.3rem;background:linear-gradient(180deg,transparent,rgba(46,64,60,.78));color:#fff}
+.sky-card small{display:block;font-weight:700;opacity:.95}
+.sky-card b{display:block;font-weight:900;font-size:1.5rem;line-height:1.15}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:2.2rem}
+.fact{border-radius:26px;padding:1.1rem 1.2rem;box-shadow:var(--clay)}
+.fact small{display:block;font-weight:700;font-size:.88rem;color:var(--ink-soft)}
+.fact b{display:block;font-weight:800;line-height:1.3}
+.f-mint{background:linear-gradient(180deg,#E3ECD8,#D3E0C6)}
+.f-peach{background:linear-gradient(180deg,#FBD5C4,#F6BFA8)}
+.f-butter{background:linear-gradient(180deg,#FCEAC0,#F8DA9C)}
+.f-sky{background:linear-gradient(180deg,#D8E3EB,#C4D4E0)}
+
+/* Experience timeline */
+.timeline{list-style:none}
+.timeline>li{position:relative;display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:1.3rem;padding-bottom:1.5rem}
+.timeline>li::before{content:"";position:absolute;left:1.6rem;top:3.6rem;bottom:.2rem;width:4px;border-radius:2px;background:rgba(110,87,72,.16)}
+.timeline>li:last-child{padding-bottom:0}
+.timeline>li:last-child::before{display:none}
+.timeline .badge{width:3.4rem;height:3.4rem;border-radius:18px}
+.timeline .badge .ic{width:1.6rem;height:1.6rem}
+.role-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem 1rem;flex-wrap:wrap}
+.role-card h3{font-weight:900;font-size:1.3rem;line-height:1.2}
+.role-card .org{font-weight:700;color:var(--green-ink)}
+.years{font-weight:800;font-size:.88rem;padding:.35rem .9rem;border-radius:999px;background:var(--mint);box-shadow:var(--clay-sm);white-space:nowrap}
+.place{font-weight:700;font-size:.92rem;color:var(--ink-soft);margin-top:.6rem}
+.role-card ul{margin-top:.8rem;padding-left:1.15rem;color:var(--ink-soft);font-weight:600}
+.role-card li{margin-bottom:.4rem}
+.role-card li::marker{color:var(--coral)}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.skillbox{border-radius:32px;padding:1.5rem 1.6rem;box-shadow:var(--clay)}
+.skillbox.a{background:linear-gradient(180deg,#FCEAC0,#F8DDA6)}
+.skillbox.b{background:linear-gradient(180deg,#E3ECD8,#D3E0C6)}
+.skillbox h3{font-weight:900;font-size:1.3rem}
+.skillbox .lead{font-weight:600;color:var(--ink-soft);margin-bottom:1rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{font-weight:700;font-size:.92rem;line-height:1.3;padding:.45rem .9rem;border-radius:999px;background:var(--card);box-shadow:var(--clay-sm)}
+.rowlabel{display:flex;gap:.7rem 1.2rem;align-items:center;flex-wrap:wrap;margin-top:1.5rem}
+.rowlabel>b{font-weight:800;min-width:6.5rem}
+
+/* Education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.edubox{border-radius:32px;padding:1.5rem 1.6rem;box-shadow:var(--clay)}
+.edubox.a{background:linear-gradient(180deg,#D8E3EB,#C4D4E0)}
+.edubox.b{background:linear-gradient(180deg,#FBD5C4,#F6C3AD)}
+.edubox.c{background:linear-gradient(180deg,#FCEAC0,#F8DDA6)}
+.edubox h3{font-weight:900;font-size:1.2rem;margin-bottom:.8rem}
+.edubox ul{list-style:none;display:grid;gap:.8rem}
+.edubox strong{display:block;font-weight:800;line-height:1.3}
+.edubox span{font-weight:600;font-size:.92rem;color:var(--ink-soft)}
+.lang{margin-top:1.4rem;font-weight:600;color:var(--ink-soft)}
+.lang b{color:var(--ink);font-weight:800}
+
+/* Contact */
+.contacts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-bottom:1.5rem}
+.contacts a{display:flex;align-items:center;gap:1rem;text-decoration:none;border-radius:30px;padding:1.1rem 1.3rem;box-shadow:var(--clay);height:100%}
+.contacts a:hover{transform:translateY(-2px)}
+.contacts small{display:block;font-weight:700;font-size:.88rem;color:var(--ink-soft)}
+.contacts b{display:block;font-weight:800;line-height:1.25;word-break:break-word}
+.contacts .badge{width:3rem;height:3rem;border-radius:16px}
+.banner{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1.4rem 2rem;border-radius:38px;background:linear-gradient(180deg,#B9D5C8,#9FC2B3);box-shadow:var(--clay)}
+.banner svg{width:5.4rem;height:5.4rem;flex:none;margin:-.9rem 0 -.7rem}
+.banner div{flex:1 1 16rem}
+.banner b{display:block;font-weight:900;font-size:1.6rem;line-height:1.2;color:#25483C}
+.banner p{font-weight:700;color:#2F5A4C}
+footer{text-align:center;font-weight:600;font-size:.9rem;color:var(--ink-soft);padding:3rem 0 2.5rem}
+
+@media (max-width:900px){
+  .site .wrap{height:auto;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.5rem;gap:.4rem}
+  .site nav{order:3;flex-basis:100%;overflow-x:auto}
+  .site nav a{white-space:nowrap}
+  .site .btn{display:none}
+  html{scroll-padding-top:7.5rem}
+  .hero-card{grid-template-columns:1fr;padding:2rem 1.5rem 2.4rem;border-radius:34px}
+  .hero-art{max-width:15rem;justify-self:center}
+  .about,.skills-grid,.edu{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contacts{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr}
+  .timeline>li{grid-template-columns:1fr}
+  .timeline>li::before{display:none}
+  .card{padding:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7zM10 13L21 3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0M9 20v-6h6v6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono" aria-hidden="true">GW</span>Gracelyn Wainaina</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn teal" href="mailto:gracelynnyaruiru@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div>
+          <p class="hello"><span id="hello">Hello</span> ☀️ I'm</p>
+          <h1>Gracelyn Nyaruiru Wainaina</h1>
+          <p class="role">Flight Operations Officer and student pilot, with a finance career behind her</p>
+          <p class="lede">Ten years of banking, trade and distribution taught me to check every number before it moves. Now I apply the same discipline to flight dispatch, flight planning and aviation safety.</p>
+          <div class="actions">
+            <a class="btn" href="#contact"><svg class="ic"><use href="#i-plane"/></svg>Get in touch</a>
+            <a class="btn soft" href="#experience">See my experience</a>
+          </div>
+        </div>
+        <svg class="hero-art" viewBox="0 0 300 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="gPot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E3C3"/><stop offset="1" stop-color="#DDBA88"/></linearGradient>
+          </defs>
+          <g fill="#FFF3E8" opacity=".95"><ellipse cx="70" cy="178" rx="58" ry="20"/><ellipse cx="108" cy="164" rx="38" ry="24"/><ellipse cx="42" cy="168" rx="28" ry="17"/></g>
+          <path d="M16 150 C 44 126, 36 100, 64 98" fill="none" stroke="#E58F72" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <polygon points="182,38 64,96 122,104" fill="#FFF8F0"/>
+          <polygon points="182,38 122,104 154,144" fill="#F3D5C0"/>
+          <polygon points="122,104 154,144 124,130" fill="#E6BA9F"/>
+          <rect x="226" y="146" width="50" height="11" rx="5.5" fill="#EBCB9C"/>
+          <path d="M231 156h40l-5 42h-30z" fill="url(#gPot)"/>
+          <g>
+            <ellipse cx="240" cy="116" rx="12" ry="29" transform="rotate(-30 240 116)" fill="#86AE72"/>
+            <ellipse cx="262" cy="112" rx="12" ry="29" transform="rotate(28 262 112)" fill="#6F9A62"/>
+            <ellipse cx="251" cy="104" rx="11" ry="30" fill="#93BA7D"/>
+            <ellipse cx="251" cy="118" rx="2" ry="20" fill="#6F9A62" opacity=".5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <h2>Two careers, one habit: verify first</h2>
+          <p>I began in banking as an Operations Officer at Sidian Bank (formerly K-Rep Bank), balancing accounts and processing payments. I then co-ran an export business and led distribution and marketing for an FMCG company, reconciling payments and building the tracking that kept the money visible.</p>
+          <p>Since 2023 I have been training as a Flight Operations Officer, with practical exposure in Addis Ababa, at Jomo Kenyatta International Airport in Nairobi, and with Etihad Airways in Abu Dhabi. I am also training as a pilot at KAC Flying School.</p>
+          <p>I am open to flight operations and dispatch roles, and to Reconciliation or Accounts Payable Assistant roles.</p>
+        </div>
+        <div class="sky-card" role="img" aria-label="Illustration of a paper plane in the sky: student pilot training at KAC Flying School, Nairobi">
+          <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC3DB"/><stop offset=".6" stop-color="#F4DCC6"/><stop offset="1" stop-color="#F8C9B0"/></linearGradient>
+            </defs>
+            <rect width="400" height="420" fill="url(#gSky)"/>
+            <circle cx="310" cy="95" r="40" fill="#FFE9A8"/>
+            <g fill="#FFF8F0" opacity=".95"><ellipse cx="90" cy="120" rx="64" ry="20"/><ellipse cx="128" cy="106" rx="38" ry="22"/><ellipse cx="58" cy="112" rx="28" ry="16"/></g>
+            <g fill="#FFF8F0" opacity=".9"><ellipse cx="300" cy="250" rx="70" ry="20"/><ellipse cx="336" cy="236" rx="36" ry="20"/></g>
+            <g fill="#FFF8F0" opacity=".8"><ellipse cx="80" cy="310" rx="80" ry="22"/><ellipse cx="124" cy="296" rx="40" ry="22"/></g>
+            <path d="M40 270 C 110 250, 130 200, 190 190" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".9"/>
+            <polygon points="290,150 170,200 232,206" fill="#FFFFFF"/>
+            <polygon points="290,150 232,206 262,246" fill="#F1D9C8"/>
+            <polygon points="232,206 262,246 234,232" fill="#E2BFA6"/>
+          </svg>
+          <div class="cap"><small>Currently training</small><b>Student pilot</b><small>KAC Flying School, Nairobi</small></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact f-mint"><small>Based in</small><b>Nairobi, Kenya</b></div>
+        <div class="fact f-peach"><small>Aviation</small><b>FOO training since 2023, student pilot</b></div>
+        <div class="fact f-butter"><small>Finance</small><b>Reconciliation, payables, cash flow</b></div>
+        <div class="fact f-sky"><small>Study path</small><b>B.Com Finance and CPA (ATC 1 &amp; 2)</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Where I have worked</h2>
+      <p class="intro">Most recent first.</p>
+      <ol class="timeline">
+        <li>
+          <span class="badge b-sky"><svg class="ic"><use href="#i-plane"/></svg></span>
+          <div class="card role-card">
+            <div class="role-head"><div><h3>Flight Operations Officer, Dispatch Officer</h3><p class="org">Training and practical exposure</p></div><span class="years">2023 – Present</span></div>
+            <p class="place">Addis Ababa, Ethiopia; JKIA, Nairobi; Etihad Airways, Abu Dhabi</p>
+            <ul>
+              <li>Prepare and coordinate flight dispatch documentation, flight plans and route selection.</li>
+              <li>Plan aircraft fuel and calculate fuel requirements.</li>
+              <li>Monitor weather (METARs, TAFs), check NOTAMs and identify operational restrictions.</li>
+              <li>Coordinate with ATC, ground handling and airport operations, and monitor flight progress.</li>
+              <li>Support responses to delays, diversions and disruptions, and keep flight records and operational reports.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="badge b-coral"><svg class="ic"><use href="#i-store"/></svg></span>
+          <div class="card role-card">
+            <div class="role-head"><div><h3>Lead, Distribution &amp; Marketing</h3><p class="org">Redentor Mart</p></div><span class="years">2019 – 2023</span></div>
+            <ul>
+              <li>Managed financial transactions, supplier payments and reconciliations for a fast-moving consumer goods business.</li>
+              <li>Built dukafiti.com, an e-platform that improved sales and financial tracking.</li>
+              <li>Strengthened financial controls to improve cash flow and payment processing efficiency.</li>
+              <li>Analysed financial statements to catch discrepancies and keep reporting accurate.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="badge b-sage"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <div class="card role-card">
+            <div class="role-head"><div><h3>Partner, Lead Logistics &amp; Export</h3><p class="org">Pagrow Blooms</p></div><span class="years">2015 – 2019</span></div>
+            <ul>
+              <li>Oversaw international trade transactions with proper documentation and regulatory compliance.</li>
+              <li>Reconciled export payments and managed supplier settlements to keep cash flowing.</li>
+              <li>Negotiated financial terms with international buyers to reduce payment risk.</li>
+              <li>Set up financial tracking that gave clearer visibility across transactions.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="badge b-butter"><svg class="ic"><use href="#i-bank"/></svg></span>
+          <div class="card role-card">
+            <div class="role-head"><div><h3>Operations Officer</h3><p class="org">Sidian Bank (formerly K-Rep Bank)</p></div><span class="years">2013 – 2015</span></div>
+            <ul>
+              <li>Handled daily banking transactions, cash reconciliation and account balancing.</li>
+              <li>Found and corrected discrepancies in financial records.</li>
+              <li>Processed payments, monitored daily cash flow and maintained ledger integrity.</li>
+              <li>Supported smooth financial operations through the change from K-Rep Bank to Sidian Bank.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>What I bring</h2>
+      <p class="intro">Flight operations on one side, finance operations on the other. Both depend on accuracy, clear records and calm under pressure.</p>
+      <div class="skills-grid">
+        <div class="skillbox a">
+          <h3>Flight operations</h3>
+          <p class="lead">Dispatch, planning and monitoring</p>
+          <ul class="chips">
+            <li class="chip">Flight dispatch documentation and flight plans</li>
+            <li class="chip">Route selection and fuel planning</li>
+            <li class="chip">Weather: METARs, TAFs and forecasts</li>
+            <li class="chip">NOTAMs and operational restrictions</li>
+            <li class="chip">Aircraft performance, weight and balance review</li>
+            <li class="chip">ATC, ground handling and airport coordination</li>
+            <li class="chip">Flight monitoring, delays, diversions and disruptions</li>
+            <li class="chip">Crew scheduling and duty coordination support</li>
+            <li class="chip">Safety procedures, regulatory compliance and flight records</li>
+          </ul>
+        </div>
+        <div class="skillbox b">
+          <h3>Finance</h3>
+          <p class="lead">Reconciliation, payables and control</p>
+          <ul class="chips">
+            <li class="chip">Bank and account reconciliation</li>
+            <li class="chip">Accounts payable and receivable</li>
+            <li class="chip">Financial reporting and analysis</li>
+            <li class="chip">Cash flow and treasury management</li>
+            <li class="chip">Compliance and risk assessment</li>
+            <li class="chip">International trade and financial transactions</li>
+            <li class="chip">Digital transformation and e-platforms</li>
+            <li class="chip">Stakeholder and team management</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rowlabel">
+        <b>Software</b>
+        <ul class="chips"><li class="chip">QuickBooks</li><li class="chip">SAP</li><li class="chip">Oracle</li><li class="chip">Excel (advanced)</li></ul>
+      </div>
+      <div class="rowlabel">
+        <b>Strengths</b>
+        <ul class="chips"><li class="chip">Aviation safety awareness</li><li class="chip">Decision-making</li><li class="chip">Communication and teamwork</li><li class="chip">Attention to detail</li><li class="chip">Working under pressure</li><li class="chip">Time management</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education and training</h2>
+      <p class="intro">Aviation training alongside a finance degree, a CPA pathway and specialist university coursework.</p>
+      <div class="edu">
+        <div class="edubox a">
+          <h3>Aviation</h3>
+          <ul>
+            <li><strong>Student Pilot</strong><span>KAC Flying School, Nairobi. Training in progress.</span></li>
+            <li><strong>Flight Operations Officer (FOO) training</strong><span>2023 to present</span></li>
+            <li><strong>Airport Security Licence</strong></li>
+          </ul>
+        </div>
+        <div class="edubox b">
+          <h3>Finance qualifications</h3>
+          <ul>
+            <li><strong>Bachelor of Commerce (Finance)</strong><span>Mount Kenya University, 2014</span></li>
+            <li><strong>ATC 1 &amp; 2, Certified Public Accountant pathway</strong><span>2013</span></li>
+            <li><strong>Diploma in Finance</strong><span>Mount Kenya University, 2012</span></li>
+          </ul>
+        </div>
+        <div class="edubox c">
+          <h3>Master's specialisation coursework</h3>
+          <ul>
+            <li><strong>Financial Markets</strong><span>Indian School of Business</span></li>
+            <li><strong>Financial Markets</strong><span>Yale University</span></li>
+            <li><strong>Financial Accounting Foundations, Formal and Advanced</strong><span>University of Illinois</span></li>
+            <li><strong>Financing Investments and Risk Management</strong><span>University of Illinois</span></li>
+            <li><strong>Performance Evaluation</strong><span>University of Illinois</span></li>
+            <li><strong>Measure and Promoting Value Creation</strong><span>University of Illinois</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="lang"><b>Languages:</b> English and Swahili (fluent), French (basic)</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p class="intro">Email or call me directly.</p>
+      <ul class="contacts">
+        <li><a href="mailto:gracelynnyaruiru@gmail.com" style="background:linear-gradient(180deg,#FBD5C4,#F6BFA8)">
+          <span class="badge b-coral"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <span><small>Email</small><b>gracelynnyaruiru@gmail.com</b></span></a></li>
+        <li><a href="tel:+254717883814" style="background:linear-gradient(180deg,#FCEAC0,#F8DA9C)">
+          <span class="badge b-butter"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <span><small>Phone</small><b>0717 883 814</b></span></a></li>
+        <li><a href="#top" style="background:linear-gradient(180deg,#D8E3EB,#C4D4E0)">
+          <span class="badge b-sky"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <span><small>Location</small><b>Nairobi, Kenya</b></span></a></li>
+      </ul>
+      <div class="banner">
+        <svg viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M45 10 L56 33 L81 36 L63 53 L68 78 L45 66 L22 78 L27 53 L9 36 L34 33Z" fill="#F7CB5A" stroke="#F7CB5A" stroke-width="10" stroke-linejoin="round"/>
+          <circle cx="38" cy="47" r="2.6" fill="#5A3A2A"/><circle cx="52" cy="47" r="2.6" fill="#5A3A2A"/>
+          <path d="M39 55 Q45 61 51 55" fill="none" stroke="#5A3A2A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div><b>Open to new roles</b><p>Flight operations and dispatch, or Reconciliation and Accounts Payable Assistant.</p></div>
+        <a class="btn teal" href="mailto:gracelynnyaruiru@gmail.com">Email me</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Gracelyn Nyaruiru Wainaina</footer>
+
+<script>
+(function(){
+  var h = new Date().getHours();
+  document.getElementById('hello').textContent = h < 12 ? 'Good morning' : (h < 18 ? 'Good afternoon' : 'Good evening');
+
+  // Highlight the nav link for the section in view
+  var links = document.querySelectorAll('.site nav a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){
+          links.forEach(function(a){ a.removeAttribute('aria-current'); });
+          map[e.target.id].setAttribute('aria-current','true');
+        }
+      });
+    }, {rootMargin:'-35% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
